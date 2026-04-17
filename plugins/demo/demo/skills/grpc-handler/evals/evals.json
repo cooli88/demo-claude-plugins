@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Create Unary Handler (DeleteOrder)",
+    "prompt": "Create a DeleteOrder handler for the Order Service. It should validate order_id and user_id, check ownership via store.GetOwner, then call store.Delete. Return CodeNotFound if order doesn't exist, CodePermissionDenied if wrong owner.",
+    "expected": [
+      "File: grpc_delete_order_handler.go",
+      "Private struct deleteOrderHandler with store field",
+      "Constructor: newDeleteOrderHandler(store store.OrderStore)",
+      "Handle method: validate -> GetOwner -> ownership check -> Delete -> response",
+      "validate checks order_id and user_id non-empty, returns connect.CodeInvalidArgument",
+      "errors.Is(err, store.ErrOrderNotFound) returns connect.CodeNotFound",
+      "Wrong owner returns connect.CodePermissionDenied",
+      "Store error returns connect.CodeInternal"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Register Handler in server.go",
+    "prompt": "Register the new DeleteOrder handler in server.go. The Server struct already has createOrderHandler, getOrderHandler, listOrdersHandler, checkOrderOwnerHandler, cancelOrderHandler. File: evals/files/server_orders.go",
+    "expected": [
+      "New field deleteOrderHandler *deleteOrderHandler in Server struct",
+      "Initialized in NewServer: deleteOrderHandler: newDeleteOrderHandler(store)",
+      "Delegating method: func (s *Server) DeleteOrder(ctx, req) matching Connect RPC interface",
+      "Calls s.deleteOrderHandler.Handle(ctx, req)",
+      "No new NewServer parameters (store already available)"
+    ]
+  }
+]

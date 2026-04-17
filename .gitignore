@@ -1,0 +1,15 @@
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+.run
+### VS Code ###
+.vscode/
+__debug_bin
+out/
+.coverage.out
+
+### Mac ###
+.DS_Store

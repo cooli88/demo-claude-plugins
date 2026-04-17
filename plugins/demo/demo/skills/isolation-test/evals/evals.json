@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Gateway Isolation Tests (CreateOrder E2E)",
+    "prompt": "Write isolation tests for the gateway CreateOrder handler. Gateway proxies to mock backend at :8081. Mock returns order with ID 'order-{user_id}-001' for valid requests.",
+    "expected": [
+      "Suite pattern extending test/isolation Suite",
+      "Tests connect to EXTERNAL running gateway at :8080 — no httptest.Server",
+      "Happy path: CreateOrder returns order-user-1-001",
+      "Error case: empty user_id returns CodeInvalidArgument",
+      "Uses errors.As for Connect error assertions",
+      "TestOrder function runs the suite"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Order Isolation Tests (CreateOrder with real DB)",
+    "prompt": "Write isolation tests for the order service CreateOrder handler. Service uses real PostgreSQL. Verify created order via GetOrder API (black-box, no direct DB access).",
+    "expected": [
+      "Suite pattern extending test/isolation Suite",
+      "Tests connect to EXTERNAL running order service at :8081",
+      "Happy path: CreateOrder then GetOrder to verify persistence (black-box)",
+      "Uses s.GenerateUserID() for unique test data",
+      "Uses s.WithAllure for reporting",
+      "Validation errors grouped in one test with subtests",
+      "NO direct database queries — all verification through API"
+    ]
+  }
+]

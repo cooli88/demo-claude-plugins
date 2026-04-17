@@ -1,0 +1,8 @@
+{
+  "name": "demo",
+  "description": "Skills and agents for the Demo microservices project (gateway + order)",
+  "version": "0.1.0",
+  "author": {
+    "name": "Demo Team"
+  }
+}

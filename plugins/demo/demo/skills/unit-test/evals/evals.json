@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Gateway Handler Unit Tests (CreateOrder proxy)",
+    "prompt": "Write unit tests for the CreateOrder handler in the gateway service. The handler validates input and proxies to backend. File: evals/files/gateway_create_order_handler.go",
+    "expected": [
+      "GWT pattern with testData and testCase structs defined inside test function",
+      "setupTestData creates mockOrderServiceClient with default happy-path func",
+      "Test cases: ok proxy success, not ok empty user_id, not ok empty item, not ok zero amount, not ok negative amount, not ok backend error",
+      "Uses connect.CodeOf(td.err) for error code assertions",
+      "Mock client uses func fields (createOrderFunc) not interface methods",
+      "ONE test function TestCreateOrderHandler with table-driven cases"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Order Handler Unit Tests (CreateOrder with store)",
+    "prompt": "Write unit tests for the CreateOrder handler in the order service. The handler validates, creates entity, saves to store. File: evals/files/order_create_order_handler.go",
+    "expected": [
+      "GWT pattern with testData and testCase structs defined inside test function",
+      "setupTestData creates MockOrderStore with default successful CreateFunc",
+      "Captures store calls for verification in then phase",
+      "Test cases: ok creates successfully, not ok empty user_id, not ok empty item, not ok zero amount, not ok store error",
+      "Verifies store.Create was called with correct entity fields",
+      "Verifies store NOT called on validation errors",
+      "Uses connect.CodeInvalidArgument and connect.CodeInternal"
+    ]
+  }
+]

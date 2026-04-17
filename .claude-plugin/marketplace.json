@@ -1,0 +1,13 @@
+{
+  "name": "demo-plugins",
+  "owner": {
+    "name": "Demo Team"
+  },
+  "plugins": [
+    {
+      "name": "demo",
+      "source": "./plugins/demo/demo",
+      "description": "Skills and agents for the Demo microservices project (gateway + order)"
+    }
+  ]
+}
